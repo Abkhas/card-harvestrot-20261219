@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>HARVEST OR ROT — plant, water, harvest before it rots</title>
+<style>
+*{box-sizing:border-box;margin:0;font-family:Verdana,Geneva,sans-serif}
+body{background:#14532d;display:flex;align-items:center;justify-content:center;min-height:100vh}
+#stage{width:1024px;height:640px;overflow:hidden;position:relative;border:6px solid #17323f;color:#17323f;
+ background:linear-gradient(180deg,#aee3f5 0%,#e8f7d9 51%,#8a5a33 51.2%,#6f4525 100%)}
+.headline{background:#b91c1c;color:#fff;font-weight:900;font-size:26px;text-align:center;padding:8px 4px;letter-spacing:.3px}
+.scene{display:grid;grid-template-columns:196px 1fr 212px;gap:6px;padding:6px 10px 0;height:340px}
+.side{display:flex;flex-direction:column;align-items:center}
+.actor{height:176px;filter:drop-shadow(0 4px 3px #0004)}
+.basket{background:#fff;border:4px solid #17323f;border-radius:16px;padding:2px 14px;font-weight:900;font-size:19px}
+.basket b{font-size:36px;color:#b45309}.basket small{font-size:20px;color:#17323f}
+.resrow{display:flex;gap:6px;margin-top:6px}
+.resrow span{background:#17323f;color:#ffd23f;border-radius:10px;padding:3px 10px;font-weight:900;font-size:19px}
+.beds{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;align-content:start;padding-top:8px}
+.bed{text-align:center;cursor:pointer}
+.bed-label{font-weight:900;font-size:16px;background:#ffffffd9;border-radius:8px;padding:2px;margin-bottom:4px}
+.bed.sel .card{outline:5px solid #ffd23f;transform:translateY(-6px)}
+.danger{color:#dc2626}
+.soil{height:26px;background:repeating-linear-gradient(90deg,#5b3a1e 0 26px,#6f4525 26px 52px);border-radius:0 0 14px 14px;border:3px solid #3f2812;margin-top:-8px}
+.empty-bed{height:216px;border:4px dashed #ffffffaa;border-radius:16px;color:#fff;font-weight:900;font-size:24px;display:flex;align-items:center;justify-content:center}
+.card{background:linear-gradient(180deg,var(--soft),#fff);border:4px solid var(--suit);border-radius:16px;
+ padding:6px 8px;display:flex;flex-direction:column;box-shadow:0 5px 0 #0005;transition:transform .15s}
+.card.big{height:216px}
+.card-top{display:flex;justify-content:space-between;font-weight:900;font-size:17px}
+.cost{color:#d97706}.suit{color:var(--suit);font-size:22px}
+.sprout{height:56px;width:100%}
+.fruit{font-size:34px;text-align:center;line-height:1.1}
+.card-value{font-size:34px;font-weight:900;text-align:center;line-height:1}
+.card.big .card-value{font-size:58px}
+.card-name{font-weight:900;font-size:13px;text-align:center;flex:1}
+.card.big .card-name{font-size:16px}
+.card-foot{display:flex;justify-content:space-between;font-size:12px;font-weight:900}
+.card.big .card-foot{font-size:15px}
+.rot.danger{background:#dc2626;color:#fff;border-radius:6px;padding:0 6px}
+.rival-name{font-weight:900;font-size:20px;background:#7c3aed;color:#fff;border-radius:10px;padding:3px 12px}
+.intent{background:#fff;border:4px solid #7c3aed;border-radius:14px;padding:5px 10px;text-align:center;margin-top:6px}
+.intent b{font-size:21px;color:#7c3aed;display:block}
+.intent span{font-size:12px;font-weight:700;color:#555}
+.orchard{margin-top:6px;background:#17323f;color:#fff;font-weight:900;border-radius:10px;padding:4px 8px;font-size:13px;white-space:nowrap}
+.bottom{display:flex;gap:12px;padding:6px 12px 0;height:210px}
+.hand{display:flex;gap:10px}
+.handwrap{position:relative;cursor:pointer}
+.handwrap:hover .card{transform:translateY(-8px)}
+.handwrap .card{width:122px;height:196px}
+.key{position:absolute;top:-9px;left:-7px;background:#17323f;color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;font-weight:900;line-height:24px;z-index:2}
+.options{flex:1;display:flex;flex-direction:column;gap:6px}
+.opt{display:flex;gap:10px;align-items:center;text-align:left;background:#fff;border:3px solid #17323f;border-radius:14px;padding:5px 10px;cursor:pointer}
+.opt.hot{background:#ffd23f}
+.opt-n{background:#17323f;color:#ffd23f;border-radius:50%;width:32px;height:32px;text-align:center;font-weight:900;font-size:18px;line-height:32px;flex:none}
+.opt-main{flex:1}.opt-main b{font-size:19px;display:block}.opt-main small{font-size:12px;font-weight:700;color:#555}
+.opt-cost{font-weight:900;font-size:17px;color:#b45309}
+.endturn{background:#b91c1c;color:#fff;border:3px solid #17323f;border-radius:14px;font-weight:900;font-size:18px;padding:7px;cursor:pointer}
+.streak{margin-top:6px;background:#b91c1c;color:#fff;font-weight:900;border-radius:10px;padding:4px 10px;font-size:15px}
+.rivalhand{margin-top:5px;font-weight:900;font-size:13px;color:#fff}
+.footer{background:#17323f;color:#fff;text-align:center;font-weight:900;font-size:16px;padding:5px;margin-top:4px}
+.log{position:absolute;left:12px;bottom:38px;background:#ffffffdd;border-radius:8px;padding:2px 10px;font-size:12px;font-weight:700}
+.screen{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px}
+.title-actors{display:flex;gap:30px}.title-actors .actor{height:190px}
+.screen h1{font-size:84px;line-height:.95;color:#14532d;text-shadow:4px 4px 0 #ffd23f}
+.screen h1 span{color:#7c3aed}
+.tagline{font-size:22px;font-weight:700}
+.play{background:#e63b2e;color:#fff;border:4px solid #17323f;border-radius:18px;font-weight:900;font-size:30px;padding:10px 44px;cursor:pointer;box-shadow:0 6px 0 #17323f}
+.counts{font-weight:900;font-size:17px;background:#17323f;color:#fff;border-radius:10px;padding:5px 16px}
+.end-actor .actor{height:200px}
+.end-screen.win h1{color:#b45309}.end-screen.lose h1{color:#7c3aed}
+.end-basket{background:#fff;border:4px solid #17323f;border-radius:16px;padding:2px 20px;font-weight:900;font-size:24px}
+.end-basket b{font-size:52px;color:#b45309}.end-basket small{font-size:24px;color:#17323f}
+.draft{display:flex;gap:12px}
+.draft-card{background:#fff;border:4px solid #f5b301;border-radius:16px;width:170px;padding:10px;font-size:34px;display:flex;flex-direction:column}
+.draft-card b{font-size:19px}.draft-card small{font-size:13px;font-weight:700;color:#555}
+</style></head><body>
+<div id="stage"></div>
+<script type="module" src="src/main.js"></script>
+</body></html>
